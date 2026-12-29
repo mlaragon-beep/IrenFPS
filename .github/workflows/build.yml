@@ -1,4 +1,4 @@
-name: Build plugin
+name: Build FPS Boost
 on:
   push:
   workflow_dispatch:
@@ -12,11 +12,10 @@ jobs:
           repository: theperlinproject/perlin-api
           path: perlin-api
       - uses: mymindstorm/setup-emsdk@v14
-      - run: sh perlin-api/build.sh otg_mouse.cpp build
+      - run: sh perlin-api/build.sh fps_boost.cpp build
       - uses: actions/upload-artifact@v4
         with:
-          name: otg_mouse
+          name: fps_boost
           path: |
-            build/otg_mouse.wasm
-            build/otg_mouse.json
-            
+            build/fps_boost.wasm
+            build/fps_boost.json
