@@ -1,0 +1,220 @@
+{
+  "name": "FPS Boost",
+  "description": "Catalyst-style FPS booster with an adaptive mode: it watches your frame times (average FPS and 1% lows), works out whether the CPU or the GPU is the bottleneck, and lowers or restores the matching settings automatically.",
+  "version": "3.0.0",
+  "author": "You",
+  "target": [
+    "client"
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "label": "Adaptive low-FPS boost"
+    },
+    {
+      "id": "adaptive",
+      "type": "toggle",
+      "label": "Adaptive boost",
+      "description": "Lowers settings when FPS or 1% lows fall below your target, and brings them back when there is headroom.",
+      "default": true
+    },
+    {
+      "id": "target_fps",
+      "type": "number",
+      "label": "Target FPS",
+      "default": 60,
+      "min": 20,
+      "max": 144,
+      "step": 5
+    },
+    {
+      "id": "strength",
+      "type": "choice",
+      "label": "Strength",
+      "description": "How far it may lower settings: Gentle 2 steps, Normal 3, Aggressive 4.",
+      "default": "Normal",
+      "choices": [
+        {
+          "value": "Gentle",
+          "label": "Gentle"
+        },
+        {
+          "value": "Normal",
+          "label": "Normal"
+        },
+        {
+          "value": "Aggressive",
+          "label": "Aggressive"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "label": "CPU: base distance limits (0 = keep game value)"
+    },
+    {
+      "id": "limits",
+      "type": "toggle",
+      "label": "Apply distance limits",
+      "default": true
+    },
+    {
+      "id": "entity_distance",
+      "type": "number",
+      "label": "Entity distance",
+      "default": 48,
+      "min": 0,
+      "max": 128,
+      "step": 4
+    },
+    {
+      "id": "block_entity_distance",
+      "type": "number",
+      "label": "Block entity distance (chests, signs, banners)",
+      "default": 32,
+      "min": 0,
+      "max": 128,
+      "step": 4
+    },
+    {
+      "id": "name_tag_distance",
+      "type": "number",
+      "label": "Name tag distance",
+      "default": 24,
+      "min": 0,
+      "max": 128,
+      "step": 4
+    },
+    {
+      "id": "texture_fps",
+      "type": "number",
+      "label": "Animated texture rate (0 = off, -1 = keep)",
+      "default": -1,
+      "min": -1,
+      "max": 20,
+      "step": 1
+    },
+    {
+      "id": "particle_limit",
+      "type": "number",
+      "label": "Particle limit (-1 = keep, 0 = none)",
+      "default": -1,
+      "min": -1,
+      "max": 2000,
+      "step": 50
+    },
+    {
+      "type": "header",
+      "label": "Frustum culling"
+    },
+    {
+      "id": "frustum",
+      "type": "toggle",
+      "label": "Hide entities outside the camera view",
+      "description": "Only in first person. Entities behind you or far off to the side are not drawn but still exist.",
+      "default": true
+    },
+    {
+      "id": "frustum_margin",
+      "type": "number",
+      "label": "View margin (degrees)",
+      "description": "Larger = safer, smaller = culls more.",
+      "default": 25,
+      "min": 5,
+      "max": 60,
+      "step": 5
+    },
+    {
+      "id": "frustum_min_distance",
+      "type": "number",
+      "label": "Never cull closer than (blocks)",
+      "default": 8,
+      "min": 2,
+      "max": 32,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "label": "GPU: effects to turn off"
+    },
+    {
+      "id": "no_entity_shadows",
+      "type": "toggle",
+      "label": "Entity shadows off",
+      "default": true
+    },
+    {
+      "id": "no_particles",
+      "type": "toggle",
+      "label": "All particles off",
+      "default": false
+    },
+    {
+      "id": "no_break_particles",
+      "type": "toggle",
+      "label": "Block break particles off",
+      "default": false
+    },
+    {
+      "id": "no_weather",
+      "type": "toggle",
+      "label": "Rain and snow off",
+      "default": false
+    },
+    {
+      "id": "no_clouds",
+      "type": "toggle",
+      "label": "Clouds off",
+      "default": false
+    },
+    {
+      "id": "no_glint",
+      "type": "toggle",
+      "label": "Enchant glint off",
+      "default": false
+    },
+    {
+      "id": "no_vignette",
+      "type": "toggle",
+      "label": "Vignette off",
+      "default": false
+    },
+    {
+      "id": "no_beacon_beams",
+      "type": "toggle",
+      "label": "Beacon beams off",
+      "default": false
+    },
+    {
+      "type": "header",
+      "label": "GPU: game options (0 = leave alone)"
+    },
+    {
+      "id": "render_distance",
+      "type": "number",
+      "label": "Render distance (chunks)",
+      "default": 0,
+      "min": 0,
+      "max": 32,
+      "step": 1
+    },
+    {
+      "id": "render_resolution",
+      "type": "number",
+      "label": "Render resolution (%)",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 5
+    },
+    {
+      "id": "shadow_distance",
+      "type": "number",
+      "label": "Shadow distance",
+      "default": 0,
+      "min": 0,
+      "max": 128,
+      "step": 4
+    }
+  ]
+}
